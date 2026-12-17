@@ -1,0 +1,41 @@
+# Checks that run before every `git commit`. If one fails, the commit stops.
+#
+# Set up once per clone (PC and laptop), with the venv active:
+#   winget install --id Gitleaks.Gitleaks -e
+#   python -m pre_commit install
+# Check every file by hand:
+#   python -m pre_commit run --all-files
+#
+# Windows Smart App Control blocks the .exe launchers that pip creates.
+# So every hook here runs through python.exe or an official, known program.
+repos:
+  # 1. Secret scan: stops API keys, tokens and passwords from going into git.
+  #    Uses the official gitleaks release (installed with winget, see above).
+  #    If gitleaks is missing, the commit fails: safe by default.
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: Secret scan (gitleaks)
+        language: unsupported
+        entry: gitleaks git --pre-commit --redact --staged --verbose
+        pass_filenames: false
+
+  # 2. Big-file check: stops any file over 1 MB (videos and weights are far bigger).
+  #    `rev` is a frozen commit hash: a moved tag can't change the code we run.
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        entry: python -m pre_commit_hooks.check_added_large_files
+        args: ["--maxkb=1024", "--enforce-all"]
+
+  # 3. Private files: stops videos, data, model weights and key files by name,
+  #    even if someone skips .gitignore with `git add -f`.
+  - repo: local
+    hooks:
+      - id: block-private-files
+        name: Block videos, data, model weights and secret files
+        language: fail
+        entry: "This file must not be in git (video, data, model weights or secret). See .gitignore."
+        files: '(?i)^(data|models)/|(^|/)(runs|datasets)/|\.(mp4|mov|m4v|mkv|avi|webm|3gp|pt|pth|onnx|engine|tflite|safetensors|ckpt|jks|keystore|pem|key|p12|pfx)$|(^|/)\.env(\.[^/]*)?$|(^|/)key\.properties$'
+        exclude: '(^|/)\.env\.example$'
