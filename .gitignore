@@ -1,0 +1,66 @@
+# DidPong .gitignore
+# Never commit: videos, frames, datasets, labels, model weights, secrets.
+# The pre-commit hook blocks these too, even with `git add -f` (see .pre-commit-config.yaml).
+
+# ---- Private data (videos show friends' faces) ----
+# Leading "/" = only the top-level folder. (The Flutter app may have lib/models/ or lib/data/ code.)
+/data/
+/models/
+# Ultralytics YOLO writes training runs (frames + weights) and datasets here
+runs/
+datasets/
+
+# Videos
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.avi
+*.webm
+*.3gp
+
+# Model weights and exports
+*.pt
+*.pth
+*.onnx
+*.engine
+*.tflite
+*.safetensors
+*.ckpt
+
+# ---- Secrets ----
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+key.properties
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ---- Python ----
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# ---- Editors and OS ----
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Claude Code personal settings ----
+.claude/settings.local.json
+CLAUDE.local.md

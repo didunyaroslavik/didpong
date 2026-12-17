@@ -1,0 +1,13 @@
+# Store text files with LF line endings in git, so the PC, the laptop
+# and any Linux machine all see the same files.
+* text=auto
+
+*.sh   text eol=lf
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+
+*.png  binary
+*.jpg  binary
+*.gif  binary
+*.ttf  binary
+*.otf  binary
