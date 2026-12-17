@@ -1,0 +1,35 @@
+# Python project file for the DidPong analyzer.
+# Like pom.xml in Java or pubspec.yaml in Dart: name, version, dependencies.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "didpong-analyzer"
+dynamic = ["version"]  # read from src/didpong/__init__.py, so it lives in one place
+description = "Finds the ball in table tennis videos and counts shots, serves and rallies."
+requires-python = ">=3.12"
+license = "AGPL-3.0-only"
+dependencies = [
+    "numpy>=2.0",
+    "opencv-python>=4.10",
+    # Install PyTorch FIRST with the right --index-url (CUDA on the PC, CPU on
+    # the laptop). See README. These lines only check that it is there.
+    "torch>=2.9",
+    "torchvision>=0.24",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pre-commit>=4.4",  # 4.4+ understands `language: unsupported`
+]
+
+[tool.setuptools.dynamic]
+version = { attr = "didpong.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
