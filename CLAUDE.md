@@ -57,6 +57,8 @@ didpong/
 - **Trail sync:** in Phase 6, test early that the trail stays in sync with the video player (position updates can be coarse). If needed, try another video player package.
 - **Coordinates:** the video is shown scaled and maybe with black bars. Convert carefully between screen taps / drawing and video pixels.
 - **Release signing:** keystore and `key.properties` in `.gitignore`. Remind the developer to back up the keystore.
+- **Smart App Control** (Windows) blocks unsigned programs and DLLs: pip's `.exe` launchers and PyTorch's DLLs. It is off on the PC. Always run Python tools as `python -m ...` (pip, pytest, pre_commit). If the laptop has it on, the same problem appears there.
+- **Android NDK:** the new Android CLI can't auto-install the NDK during a Gradle build (`ndk;x.y.z` gets split on Windows). Install it by hand: `android sdk install ndk/<version>` (in `cmdline-tools\latest\bin`).
 
 ## Current status
-Phase: 0 (not started). Update this line at the end of each phase.
+Phase: 0 (setup) done on 2026-12-17. Next: Phase 1 (Videos 101), after the developer's OK. Update this line at the end of each phase.
